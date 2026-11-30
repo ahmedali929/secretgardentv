@@ -1744,3 +1744,68 @@ html.live-events-document {
     font-weight: 700;
   }
 }
+
+/* Decorative cursor matching the other site pages. */
+body.live-events-page .event-cursor {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 2147483647;
+  pointer-events: none;
+  user-select: none;
+  opacity: 0;
+  visibility: hidden;
+}
+
+body.live-events-page .event-cursor span {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  transition: transform 300ms cubic-bezier(.75, -1.27, .3, 2.33);
+}
+
+body.live-events-page .event-cursor--dot {
+  width: 10px;
+  height: 10px;
+}
+
+body.live-events-page .event-cursor--dot span {
+  background: #0da148;
+}
+
+body.live-events-page .event-cursor--ring {
+  width: 30px;
+  height: 30px;
+}
+
+body.live-events-page .event-cursor--ring span {
+  border: 0.5px solid #0da148;
+  transition-duration: 600ms;
+}
+
+body.live-events-page .event-cursor--dot.is-hovered span {
+  transform: scale(0);
+}
+
+body.live-events-page .event-cursor--ring.is-hovered span {
+  transform: scale(2);
+}
+
+@media
+  (min-width: 1025px) and
+  (hover: hover) and
+  (pointer: fine) and
+  (prefers-reduced-motion: no-preference) {
+
+  body.live-events-page .event-cursor {
+    display: block;
+  }
+
+  body.live-events-page .event-cursor.is-visible {
+    opacity: 1;
+    visibility: visible;
+  }
+}
