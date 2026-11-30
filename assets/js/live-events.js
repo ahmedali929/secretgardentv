@@ -1,16 +1,5 @@
 'use strict';
 
-const eventMenu = document.querySelector('.event-menu');
-eventMenu?.addEventListener('keydown', (event) => {
-  if (event.key === 'Escape' && eventMenu.open) {
-    eventMenu.open = false;
-    eventMenu.querySelector('summary').focus();
-  }
-});
-eventMenu?.querySelector('nav').addEventListener('click', (event) => {
-  if (event.target.closest('a')) eventMenu.open = false;
-});
-
 const booking = document.querySelector('#event-booking');
 const bookingButton = booking.querySelector('button[type="submit"]');
 const bookingLabel = bookingButton.querySelector('[data-submit-label]');
