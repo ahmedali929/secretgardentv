@@ -1587,3 +1587,25 @@ body.live-events-page { margin: 0; }
     padding-top: 3rem
   }
 }
+
+/* Live event photography */
+.live-events .event-photo {
+  display: block;
+  width: 100%;
+  object-fit: cover;
+  object-position: var(--photo-position, 50% 50%);
+  background: #e5e7eb;
+}
+
+.live-events .event-photo--hero {
+  height: 430px;
+  --photo-position: 75% 50%;
+}
+
+.live-events .event-photo--program {
+  height: 100%;
+}
+
+.live-events .event-photo--gallery {
+  height: 288px;
+}
