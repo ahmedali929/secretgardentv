@@ -1609,3 +1609,138 @@ body.live-events-page { margin: 0; }
 .live-events .event-photo--gallery {
   height: 288px;
 }
+
+/* Smooth anchor navigation on Live Events. */
+html.live-events-document {
+  scroll-behavior: smooth;
+}
+
+/* Respect the visitor's motion preference. */
+@media (prefers-reduced-motion: reduce) {
+  html.live-events-document {
+    scroll-behavior: auto;
+  }
+}
+
+
+.live-events [id] {
+  scroll-margin-top: 8rem;
+}
+
+
+/* Section navigation */
+.live-events .event-section-nav {
+  position: sticky;
+  top: var(--event-header-height, 88px);
+  z-index: 80;
+  padding: 8px 24px;
+  border-bottom: 1px solid #064e3b14;
+  background: rgb(253 250 248 / 97%);
+}
+
+.live-events .event-section-nav__desktop {
+  display: none;
+}
+
+.live-events .event-section-nav__mobile {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.live-events .event-section-nav__mobile label {
+  flex-shrink: 0;
+  color: #55645c;
+  font-size: 12px;
+}
+
+.live-events .event-section-nav__mobile select {
+  min-width: 0;
+  max-width: 65%;
+  padding: 7px 12px;
+  border: 1px solid #064e3b24;
+  border-radius: 8px;
+  background: #fff;
+  color: #064e3b;
+  font-size: 14px;
+}
+
+/* Account for both navigation bars when following an anchor. */
+.live-events #event-content section[id] {
+  scroll-margin-top: calc(
+    var(--event-header-height, 88px) +
+    var(--event-section-menu-height, 48px) +
+    16px
+  );
+}
+
+@media (min-width: 1280px) {
+  .live-events #event-content {
+    width: calc(100% - 144px);
+    margin-left: 144px;
+  }
+
+  .live-events .event-section-nav {
+    position: fixed;
+    top: calc(50% + var(--event-header-height, 88px) / 2);
+    left: 16px;
+    width: 112px;
+    max-height: calc(
+      100dvh - var(--event-header-height, 88px) - 48px
+    );
+    overflow-y: auto;
+    transform: translateY(-50%);
+    padding: 0;
+    border: 0;
+    background: transparent;
+  }
+
+  .live-events .event-section-nav.is-outside-content {
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .live-events .event-section-nav__mobile {
+    display: none;
+  }
+
+  .live-events .event-section-nav__desktop {
+    display: block;
+  }
+
+  .live-events .event-section-nav__title {
+    margin-bottom: 10px;
+    padding-left: 12px;
+    color: #64736b;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .live-events .event-section-nav a {
+    display: block;
+    padding: 10px 8px 10px 12px;
+    border-left: 2px solid #064e3b18;
+    color: #64736b;
+    font-size: 12px;
+    line-height: 1.4;
+    transition:
+      color 150ms,
+      border-color 150ms,
+      background-color 150ms;
+  }
+
+  .live-events .event-section-nav a:hover {
+    background: #00694808;
+    color: #006948;
+  }
+
+  .live-events .event-section-nav a[aria-current="location"] {
+    border-left-color: #006948;
+    background: #0069480a;
+    color: #006948;
+    font-weight: 700;
+  }
+}

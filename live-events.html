@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
+<html lang="en" class="live-events-document">
+<head><meta charset="utf-8">
 <meta content="width=device-width, initial-scale=1.0" name="viewport">
 
 
@@ -14,6 +15,7 @@
 <link rel="stylesheet" href="assets/css/event-site-header.css">
 <script src="assets/js/live-events.js" defer></script>
 <script src="assets/js/event-site-header.js" defer></script>
+<script src="assets/js/event-section-nav.js" defer></script>
 </head><body class="live-events-page"><div class="live-events" id="top"><a class="event-skip" href="#event-content">Skip to content</a><div class="bg-garden-canvas text-on-surface font-body-md antialiased"><header id="site-header" class="main-header header-style-two">
 		
 		
@@ -118,11 +120,42 @@
 		
 	
 	</header><main class="w-full bg-garden-canvas min-h-screen" id="event-content" tabindex="-1"><div class="flex flex-col w-full">
+
+    <nav
+  class="event-section-nav"
+  aria-label="On this page"
+  hidden
+>
+  <div class="event-section-nav__desktop">
+    <p class="event-section-nav__title">Jump to:</p>
+
+    <ul>
+      <li><a href="#event-overview">Overview</a></li>
+      <li><a href="#tour-programs">Programs</a></li>
+      <li><a href="#event-packages">Packages</a></li>
+      <li><a href="#event-gallery">Gallery</a></li>
+      <li><a href="#booking-form">Booking</a></li>
+    </ul>
+  </div>
+
+  <div class="event-section-nav__mobile">
+    <label for="event-section-select">Jump to:</label>
+
+    <select id="event-section-select">
+      <option value="event-overview">Overview</option>
+      <option value="tour-programs">Programs</option>
+      <option value="event-packages">Packages</option>
+      <option value="event-gallery">Gallery</option>
+      <option value="booking-form">Booking</option>
+    </select>
+  </div>
+</nav>
+
 <!-- Top Floating Ambient Leaves/Glows -->
 <div class="relative w-full overflow-hidden">
 <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-[850px] h-[340px] bg-gradient-to-b from-garden-leaf-wash/60 via-garden-canvas-tint/40 to-transparent rounded-full blur-3xl pointer-events-none"></div>
 <!-- HERO SECTION -->
-<section class="relative max-w-7xl mx-auto px-gutter pt-8 pb-16 lg:pt-12 lg:pb-24">
+<section id="event-overview" class="relative max-w-7xl mx-auto px-gutter pt-8 pb-16 lg:pt-12 lg:pb-24">
 <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
 <!-- Left: Copy & Actions -->
 <div class="lg:col-span-7 flex flex-col items-start gap-6">
@@ -352,7 +385,7 @@
 </div>
 </section>
 <!-- SECTION 3: EVENT FORMATS & PACKAGES -->
-<section class="w-full py-20 bg-garden-canvas">
+<section id="event-packages" class="w-full py-20 bg-garden-canvas">
 <div class="max-w-7xl mx-auto px-gutter flex flex-col gap-12">
 <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
 <div>
@@ -479,7 +512,7 @@
 </div>
 </section>
 <!-- SECTION 4: PHOTO GALLERY & TOUR HIGHLIGHTS -->
-<section class="w-full py-16 bg-garden-canvas-tint/60">
+<section id="event-gallery" class="w-full py-16 bg-garden-canvas-tint/60">
 <div class="max-w-7xl mx-auto px-gutter flex flex-col gap-10">
 <div class="flex flex-col items-center text-center gap-2">
 <span class="font-label-sm text-label-sm font-bold text-primary tracking-widest uppercase">Moments from the Road</span>
